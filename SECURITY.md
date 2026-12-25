@@ -6,8 +6,8 @@ Security fixes are provided for the latest minor release line.
 
 | Version | Supported |
 |---------|-----------|
-| 1.2.x   | ✅        |
-| < 1.2   | ❌        |
+| 1.3.x   | ✅        |
+| < 1.3   | ❌        |
 
 ## Reporting a vulnerability
 
@@ -26,7 +26,7 @@ once a patched release is out.
 
 ## Known advisories
 
-As of **1.2.0 (checked 18.10.2026)**, `npm audit --omit=dev` reports **no
+As of **1.3.0 (checked 25.12.2026)**, `npm audit --omit=dev` reports **no
 known vulnerabilities** in the published dependency tree
 (`@modelcontextprotocol/sdk` 1.32.1, `better-sqlite3`, `dotenv`, optional
 `chokidar`).
