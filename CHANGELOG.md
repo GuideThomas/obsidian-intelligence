@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **Re-indexing no longer deletes embeddings, enrichments and change history.**
+  Every changed note lost them, `index --force` lost all of them. They are kept
+  now; stale embeddings are still recomputed by the next `embed` run.
+- **Gemini embeddings only talk to Google.** With `LLM_API_URL` and
+  `GEMINI_API_KEY` both set, the Gemini key and the note texts went to
+  `LLM_API_URL`. If this was your setup, rotate the Gemini key. A different
+  Gemini endpoint is now set with `GEMINI_API_URL`. The key travels in a header
+  instead of the URL.
+- **`watch` works again for vaults on disk.** Since chokidar 4 it reported
+  "Watching" but never saw a change. It also updates full-text search now; with
+  CouchDB as the source, search kept serving the old text. If you used `watch`
+  with CouchDB, run `index --rebuild-fts` once.
+
 ## 1.2.1 — 2026-11-19
 
 Documentation and packaging only, no code changes.

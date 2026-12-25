@@ -219,4 +219,22 @@ describe('EmbeddingsAdapter base', () => {
     const a = new EmbeddingsAdapter({});
     await expect(a.embed(['hi'])).rejects.toThrow(/not implemented/);
   });
+
+  it('gemini never talks to the LLM endpoint and keeps the key out of the URL', async () => {
+    const { createEmbedder } = require('../../lib/adapters/embeddings/index.js');
+    const original = globalThis.fetch;
+    let call;
+    globalThis.fetch = async (url, init) => {
+      call = { url: String(url), init };
+      return new Response(JSON.stringify({ embeddings: [{ values: [1] }] }));
+    };
+    try {
+      await createEmbedder({ embeddings: { provider: 'auto', url: 'http://llm.example', geminiApiKey: 'probe' } }).embed(['x']);
+    } finally {
+      globalThis.fetch = original;
+    }
+    expect(new URL(call.url).host).toBe('generativelanguage.googleapis.com');
+    expect(call.url).not.toContain('probe');
+    expect(call.init.headers['x-goog-api-key']).toBe('probe');
+  });
 });

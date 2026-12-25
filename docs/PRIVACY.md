@@ -46,7 +46,7 @@ default in MCP mode), the note body of the specific note being enriched.
 | `none` (or unset, and Ollama not detected) | **Nothing.** Semantic search disabled. |
 | `auto` + Ollama running locally | `http://localhost:11434` only |
 | `ollama` | The `OLLAMA_HOST` you set |
-| `gemini` | `https://generativelanguage.googleapis.com` |
+| `gemini` | `https://generativelanguage.googleapis.com`, or the `GEMINI_API_URL` you set |
 | `openai` | The exact `LLM_API_URL` / `EMBEDDINGS_API_URL` you set |
 
 **What is sent:** the **plain text content of each note** during indexing, so

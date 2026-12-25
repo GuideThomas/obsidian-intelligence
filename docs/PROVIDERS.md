@@ -65,7 +65,7 @@ LLM_API_KEY=sk-anything
 |---|---|---|---|---|
 | **Auto-detect** | `auto` (default) | — | — | Tries Ollama `nomic-embed-text`, else `none` |
 | **Ollama** (local) | `ollama` | `OLLAMA_HOST` (optional), `EMBEDDINGS_MODEL` (default `nomic-embed-text`) | 768 | Free, fully local |
-| **Gemini** | `gemini` | `GEMINI_API_KEY`, `EMBEDDINGS_MODEL` (default `gemini-embedding-001`) | 768 | Free tier available |
+| **Gemini** | `gemini` | `GEMINI_API_KEY`, `EMBEDDINGS_MODEL` (default `gemini-embedding-001`), `GEMINI_API_URL` (optional) | 768 | Free tier available |
 | **OpenAI / compatible** | `openai` | `LLM_API_URL` *or* `EMBEDDINGS_API_URL`, `LLM_API_KEY` *or* `EMBEDDINGS_API_KEY`, `EMBEDDINGS_MODEL` (default `text-embedding-3-small`) | 1536 | Works with any OpenAI-compatible embeddings endpoint |
 | **None** | `none` | — | — | Semantic / hybrid search disabled |
 

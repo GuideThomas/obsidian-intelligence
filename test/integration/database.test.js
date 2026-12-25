@@ -208,4 +208,15 @@ describe('Database', () => {
       expect(getMeta('key')).toBe('value2');
     });
   });
+
+  it('keeps embeddings, enrichments and history when a note is indexed again', () => {
+    const index = (content) => indexParsedNote(
+      parseNote({ id: 'a.md', path: 'a.md', content, mtime: 1, ctime: 1 }), new Set(['a.md']), content);
+    index('# A');
+    getDb().prepare("INSERT INTO embeddings (note_id, embedding, model, dimensions, embedded_at) VALUES ('a.md', x'00', 'm', 1, 'now')").run();
+    getDb().prepare("INSERT INTO enrichments (note_id, summary, enriched_at) VALUES ('a.md', 's', 'now')").run();
+    index('# A changed');
+    const count = (table) => getDb().prepare(`SELECT COUNT(*) AS c FROM ${table} WHERE note_id = 'a.md'`).get().c;
+    expect([count('embeddings'), count('enrichments'), count('engagement_snapshots')]).toEqual([1, 1, 2]);
+  });
 });
